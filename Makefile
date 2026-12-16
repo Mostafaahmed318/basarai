@@ -17,6 +17,7 @@ build:
 		-t $(IMAGE_NAME):latest .
 
 up: build
+	-@docker rm -f $(CONTAINER_NAME) >/dev/null 2>&1 || true
 	docker run -d \
 		--name $(CONTAINER_NAME) \
 		-p $(APP_PORT):3000 \
